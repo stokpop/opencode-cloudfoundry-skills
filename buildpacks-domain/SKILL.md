@@ -21,6 +21,7 @@ CF platform -> language buildpack (Go + bash wrappers) -> libbuildpack (shared G
 - **buildpacks-ci**: Concourse pipelines (ytt) and the dependency bot.
 - **binary-builder**: compiles dependencies per stack.
 - **buildpacks-release**: BOSH release, one package per buildpack and stack.
+- **Platform context** (`cloudfoundry/`): `cf-deployment` (`default_stack`), `cflinuxfs4-release` and `cflinuxfs5-release` (rootfs), `diego-release`, `garden-runc-release` (run staged apps).
 
 ## Lifecycle
 
