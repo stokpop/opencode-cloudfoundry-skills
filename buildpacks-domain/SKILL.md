@@ -32,8 +32,7 @@ Scripts get positional args from CF: `bin/detect <build>`, `bin/supply <build> <
 ## Manifest and stacks
 
 - `manifest.yml` lists dependencies (name, version, uri, sha256, cf_stacks, source, source_sha256).
-- Dependencies are filtered by the `CF_STACK` env var at runtime and by the packager at package time.
-- `AllDependencyVersions` and `GetEntry` filter by stack. `InstallOnlyVersion*` fails with "more than one version of X found" if a stack sees two versions of one dependency.
+- Filtered by `CF_STACK` at runtime (`AllDependencyVersions`, `GetEntry`) and by the packager at package time. `InstallOnlyVersion*` fails with "more than one version of X found" if a stack sees two versions of one dependency.
 - Stacks: cflinuxfs5 (cf-deployment default), cflinuxfs4 (still supported), cflinuxfs3 (deprecated).
 - Manifest entries are updated by bot PRs (from buildpacks-ci). Check which stacks a bumped entry lists before merging.
 
@@ -55,8 +54,8 @@ Three tiers: buildpack cache, app cache, remote download (SHA256 always verified
 - `pipelines/dependency-builds`: builds dependencies and opens manifest bump PRs. `config.yml` maps each dependency to its buildpacks and version lines; a dependency used by several buildpacks is shared across them.
 - `pipelines/buildpack`: per-buildpack unit, integration, package, release. Per-buildpack options live in `*-values.yml`.
 - `dependency-builds` errors are often infra: a build that errors in seconds with `error mounting ... no such file or directory` is a Concourse worker volume problem; `undefined vars: <name>.username` is a missing credential-manager secret. A dependency that needs a login cannot go in the public manifest.
+- New dependency with GitHub releases: see `references/architecture.md`.
 - A merged `buildpacks-ci` pipeline change needs a manual redeploy: `./bin/update-pipelines -p <name>`.
-- Also: rootfs (cflinuxfs) pipelines and CVE checks.
 
 ## Searching
 
